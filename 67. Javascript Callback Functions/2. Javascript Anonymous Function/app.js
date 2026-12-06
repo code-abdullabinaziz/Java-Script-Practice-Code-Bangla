@@ -765,3 +765,186 @@ checkPassword(
     console.log("❌ " + m);
   }
 );
+
+
+
+
+
+
+
+
+
+function another(a, b){
+  return a + b;
+}
+
+function calculate(x, y, cb){
+  console.log(cb(x, y));
+}
+
+
+calculate(10, 5, another);
+
+এই কলের সময় x আর y-এর মানই ঘুরে a আর b-তে গিয়ে বসছে (x = 10 → a = 10, এবং y = 5 → b = 5)।
+
+১. মানগুলো কীভাবে একই হয়ে গেল?
+  
+calculate(10, 5, another) কল করার সময়:
+
+x প্যারামিটারে আসে 10
+
+y প্যারামিটারে আসে 5
+
+cb প্যারামিটারে আসে another ফাংশনটি
+
+calculate-এর ভেতরে যখন cb(x, y) চালানো হলো:
+
+cb যেহেতু another, তাই আসলে another(10, 5) কল হলো।
+
+এখানে x-এর মান (10) আর্গুমেন্ট হিসেবে গিয়ে another-এর প্রথম প্যারামিটার a-তে বসলো।
+
+আর y-এর মান (5) আর্গুমেন্ট হিসেবে গিয়ে another-এর দ্বিতীয় প্যারামিটার b-তে বসলো।
+
+২. ছোট্ট একটি সূক্ষ্ম পার্থক্য মনে রাখবেন
+
+এই নির্দিষ্ট কলের ক্ষেত্রে: x ও a-এর মান দুটোই 10, আর y ও b-এর মান দুটোই 5—তাই মানের দিক থেকে দুটো একই।
+
+কিন্তু নামের দিক থেকে: x, y হলো calculate-এর প্যারামিটার, আর a, b হলো another-এর প্যারামিটার। 
+চাইলে calculate-এর ভেতরে cb(y, x) লিখলে y-এর মান (5) a-তে যেত আর x-এর মান (10) b-তে যেত।
+
+সহজ কথায়: cb(x, y) চালানোর সময় x ও y-এর মানটাই আর্গুমেন্ট হিসেবে বেরিয়ে another-এর a ও b প্যারামিটারে গিয়ে ঢুকছে।
+
+
+
+function another(a, b) {
+  return a + b;
+}
+
+function calculate(x, y, cb) {
+  return cb(x, y);
+}
+
+function showFormatted(num1, num2, cb) {
+  const total = cb(num1, num2);
+  console.log(`Total sum is: ${total}`);
+}
+
+showFormatted(12, 18, another); 
+
+
+
+
+
+
+function another(a, b) {
+  return a + b;
+}
+
+function calculate(x, y, cb) {
+  const result = cb(x, y);
+  console.log(result);
+  return result;
+}
+
+calculate(10, 5, another); এখানে calculate  function ও return করছে এটা কি খারাপ দিক
+
+এটি কোনো খারাপ দিক নয়—বরং প্রয়োজন অনুযায়ী এটি বেশ ভালো ও কাজের একটি অভ্যাস।
+
+১. calculate return করলে কী সুবিধা পাওয়া যায়?
+  
+বাইরে ফলাফল ধরে রাখা যায়:calculate(10, 5, another) কল করার সময় আপনি চাইলে ফলাফলটি বাইরে কোনো ভ্যারিয়েবলে নিতে পারবেন:
+
+
+const output = calculate(10, 5, another); // output-এ 15 থাকবে
+const nextCalc = output * 2;               // 30
+
+আগের কোডে calculate কিছু return না করায় বাইরে কোনো ভ্যারিয়েবলে নিলে undefined আসত।
+
+ভেতরে প্রিন্টও হচ্ছে, বাইরে মানও পাওয়া যাচ্ছে:console.log(result) থাকায় কনসোলে 15 দেখাচ্ছে, আবার return result থাকায় মানটি হারিয়ে না গিয়ে বাইরেও কাজে লাগানো যাচ্ছে।
+
+২. কখন return রাখা ভালো, আর কখন না রাখলেও চলে?
+  
+return রাখা ভালো: যখন calculate ফাংশনটি তার কাজ শেষ করে ফলাফলটি কলারের কাছে ফেরত দিক (যাতে বাইরে ভ্যারিয়েবলে রেখে পরের হিসাবে বা অন্য ফাংশনে পাঠানো যায়)।
+
+return না রাখলেও চলে: যখন calculate-এর কাজ শুধু ভেতরেই শেষ হয়ে যায় (যেমন শুধু প্রিন্ট করা বা ডাটা লগ করা) এবং বাইরে ওই মানটি আর লাগবে না।
+
+৩. একটি ছোট্ট পরিষ্কার রাখার পরামর্শ
+
+বড় প্রজেক্টে ফাংশনের ভেতরে console.log(result) রেখে return result করলে কোনো ক্ষতি নেই,
+তবে প্রোডাকশন কোডে অপ্রয়োজনীয় console.log কমিয়ে শুধু প্রয়োজনীয় return রাখাই সবচেয়ে পরিষ্কার।
+
+সহজ কথায়: calculate থেকে return result করা খারাপ নয়—এটি ফাংশনটিকে আরও কার্যকর করে তোলে যাতে ফলাফল বাইরেও ব্যবহার করা যায়।
+
+
+
+
+
+ট্যাক্স/ভ্যাট হিসাব করে চূড়ান্ত মূল্য বের করা
+
+// ১. Callback ফাংশন: ১৫% ভ্যাট যোগ করে নতুন দাম return করে
+function addVat(price) {
+  return price + (price * 0.15);
+}
+
+// ২. Higher-Order Function: দাম ও ভ্যাটের নিয়ম (cb) নিয়ে হিসাব করে
+function getFinalPrice(basePrice, cb) {
+  const totalWithVat = cb(basePrice); // addVat(1000) থেকে 1150 এসে জমা হলো
+  console.log("Inside function:", totalWithVat);
+  return totalWithVat;                // বাইরেও 1150 পাঠিয়ে দিল
+}
+
+// বাইরে মান ধরে পরের কাজে লাগানো:
+const shirtPrice = getFinalPrice(1000, addVat); // shirtPrice = 1150
+const twoShirts = shirtPrice * 2;               // 2300
+console.log("Two shirts total:", twoShirts);
+
+
+
+
+
+
+
+// function addVat(price) {
+//   const vat = price * 0.15;
+//   const total = price + vat;
+//   console.log("VAT:", vat);     
+//   return total;                  
+// }
+
+// function getFinalPrice(basePrice, cb) {
+//   console.log("Final Price:", cb(basePrice)); 
+// }
+
+// getFinalPrice(1000, addVat);
+
+
+function addVat(price) {
+  return price + (price * 0.15);
+}
+
+function getFinalPrice(basePrice, cb) {
+  console.log(cb(basePrice));
+}
+
+getFinalPrice(1000, addVat);
+
+
+
+
+ইউজারের নাম ফরম্যাট করে ওয়েলকাম মেসেজ তৈরি করা
+
+// ১. Callback ফাংশন: নামের সাথে উপাধি যুক্ত করে return করে
+function formatTitle(name) {
+  return `Engr. ${name}`;
+}
+
+// ২. Higher-Order Function: নাম ও ফরম্যাটিং ফাংশন (cb) নিয়ে মেসেজ বানায়
+function createWelcomeMessage(userName, cb) {
+  const formattedName = cb(userName); // formatTitle("Abdullah") -> "Engr. Abdullah"
+  const message = `Welcome back, ${formattedName}!`;
+  return message;                     // পুরো মেসেজটি বাইরে return করল
+}
+
+// বাইরে ভ্যারিয়েবলে ধরে প্রিন্ট বা API রেসপন্সে ব্যবহার:
+const greeting = createWelcomeMessage("Abdullah", formatTitle);
+console.log(greeting); // Welcome back, Engr. Abdullah!
