@@ -129,6 +129,12 @@ console.log(uniqueFruits);
 // Output: ['apple', 'banana', 'mango']
 
 
+new Set(...)-এর মূল এবং সবচেয়ে জনপ্রিয় কাজই হলো ডুপ্লিকেট (একই) মান বাদ দিয়ে শুধু ইউনিক (অনন্য) মানগুলো রাখা।
+
+new Set ঠিক কীভাবে কাজ করে?
+যখন একটি অ্যারে বা ডেটা new Set(...)-এর ভেতর দেন, তখন এটি ভেতরে ভেতরে একটি Set অবজেক্ট তৈরি করে এবং শুরু থেকে শেষ পর্যন্ত প্রতিটি উপাদান পরীক্ষা করে:
+
+
 কেন Python-এ আলাদা dict.fromkeys() লাগে আর JS-এ Set-ই যথেষ্ট?
   
 Python-এ: set ক্রম ধরে রাখে না (unordered), কিন্তু Python 3.7+ থেকে dict ক্রম ধরে রাখে। 
@@ -205,8 +211,6 @@ console.log(first);  // "Red"
 console.log(second); // "Green"
 console.log(third);  // "Blue"
 
-
-
 মেকানিক্যালি ভেতরে কী ঘটে?
   
 colors অ্যারের 0 নম্বর ইনডেক্সের মান "Red" যায় first ভ্যারিয়েবলে।
@@ -219,6 +223,23 @@ colors অ্যারের 0 নম্বর ইনডেক্সের ম�
 
 
 
+const colors = ["Red", "Green", "Blue"];
+
+const [a, b, c ] = colors;
+
+console.log(a);
+console.log(b);
+console.log(c);
+
+
+
+// JavaScript
+const nums = [10, 20, 30];
+const [a, b, c] = nums;
+console.log(a, b, c); // 10 20 30
+
+
+
 
 
 ভ্যারিয়েবল কম বা বেশি হলে কী হয়?
@@ -226,8 +247,6 @@ colors অ্যারের 0 নম্বর ইনডেক্সের ম�
 Python-এর মতো এখানে সংখ্যা না মিললে ValueError ছোড়ে না, বরং নিজস্ব নিয়মে কাজ করে:
 
 ভ্যারিয়েবল কম হলে (বাড়তি মান বাদ পড়ে):
-
-
 
 const [a, b] = [10, 20, 30];
 
@@ -289,9 +308,114 @@ JavaScript-এ একে সাধারণত Bracket Notation (বা computed
 
 
 
+[a, ...b] = nums-এ কী কী থাকে?
+
+const nums = [10, 20, 30];
+const [a, ...b] = nums;
+
+console.log(a); // 10       -> এটি Array নয়, একটি সাধারণ মান (number)
+console.log(b); // [20, 30] -> এটি একটি নতুন Array (rest operator দিয়ে তৈরি)
 
 
-JavaScript-এ indexOf() মেথডের মূল কাজ হলো কোনো String বা Array-এর ভেতরে নির্দিষ্ট কোনো মান বা সাবস্ট্রিং খুঁজে তার প্রথম ইনডেক্স (0-ভিত্তিক) বের করে দেওয়া।
+a হলো সাধারণ মান (10)—এটি Array নয়।
+
+...b হলো rest operator—এটি বাকি সব মান (20, 30) ধরে একটি নতুন Array ([20, 30]) বানায়।
+
+[ ] নিজে কোনো Array বানায় না; এটি শুধু destructuring / unpacking-এর নিয়ম (যেমন [a, b] = [10, 20] করলে a হয় 10 আর b হয় 20—দুটোই সাধারণ মান, কোনো Array নয়)।
+
+
+
+উদাহরণ দিয়ে পার্থক্যটা 
+শুধু [a, b] দিয়ে unpack করলে (কোনো ... নেই)
+
+
+const nums = [10, 20];
+const [a, b] = nums;
+
+console.log(a); // 10 (Array নয়)
+console.log(b); // 20 (Array নয়)
+
+
+
+[a, ...b] দিয়ে unpack করলে (... আছে)
+
+const nums = [10, 20, 30];
+const [a, ...b] = nums;
+
+console.log(a); // 10 (Array নয়)
+console.log(b); // [20, 30] (rest operator-এর কারণে এটি Array)
+
+
+const nums = [10, 20, 30];
+const [a, ...b] = nums;
+
+console.log(a); // 10 (Array নয়)
+console.log(b); // [20, 30] (rest operator-এর কারণে এটি Array)
+
+
+
+
+
+
+JavaScript-এ Python-এর মতো সরাসরি msg[0:8] স্লাইসিং কাজ করে না; এর বদলে স্ট্রিংয়ের .slice(start, end) মেথড ব্যবহার করতে হয়।
+
+const msg = "Abdullah Aziz";
+
+const newMsg = msg.slice(0, 8);
+
+console.log(msg);    // "Abdullah Aziz"
+console.log(newMsg); // "Abdullah"
+
+
+
+
+Python-এ msg[::-1] দিয়ে স্ট্রিংকে উল্টে দেওয়া যায় (step হিসেবে -1 দিয়ে)। JavaScript-এ স্ট্রিংয়ের
+কোনো সরাসরি .reverse() মেথড নেই—তাই স্ট্রিংকে আগে ক্যারেক্টার অ্যারেতে ভেঙে, উল্টে, আবার স্ট্রিংয়ে জুড়ে দিতে হয়।
+
+
+
+const msg = "Abdullah Aziz";
+
+const part = msg.slice(0, 8);
+const reversed = msg.split("").reverse().join("");
+
+console.log(msg);      // "Abdullah Aziz"
+console.log(part);     // "Abdullah"
+console.log(reversed); // "zizA halludbA"
+
+
+msg.split("")
+
+খালি স্ট্রিং "" দিয়ে ভাগ করে স্ট্রিংটিকে আলাদা অক্ষরের অ্যারেতে বদলে দেয়:
+
+["A", "b", "d", "u", "l", "l", "a", "h", " ", "A", "z", "i", "z"]
+
+.reverse()
+
+অ্যারের উপাদানগুলোর ক্রম উল্টে দেয়:
+
+["z", "i", "z", "A", " ", "h", "a", "l", "l", "u", "d", "b", "A"]
+
+.join("")
+
+উল্টানো অ্যারের অক্ষরগুলোকে আবার কোনো বাড়তি চিহ্ন ("") ছাড়া জুড়ে দিয়ে একটি নতুন স্ট্রিং বানায়:
+
+"zizA halludbA"
+
+
+
+
+
+
+
+
+
+
+
+
+
+JavaScript-এ indexOf() মেথডের মূল কাজ হলো স্ট্রিংয়ের ভেতর কোনো নির্দিষ্ট ক্যারেক্টার (বা শব্দাংশ) খুঁজে সেটি ০-ভিত্তিক (0-based) কত নম্বর ইনডেক্সে আছে,
+তা বের করতে JavaScript-এ .indexOf() ব্যবহার করা হয়।
 
 ১. মূল কাজ কীভাবে করে?
 খুঁজে পেলে: যেখানে প্রথম দেখা যায়, সেই ইনডেক্স নম্বরটি রিটার্ন করে।
@@ -309,14 +433,32 @@ console.log(msg.indexOf("e"));         // 1 (প্রথম 'e' আছে 1 ন
 console.log(msg.indexOf("Python"));    // -1 (নেই, তাই -1)
 
 
+const msg = "Backend Developer";
+
+const kk = msg.indexOf("D");
+
+console.log(kk);
+// আউটপুট: 8
+
+
+
 
 উদাহরণ: Array-তে ব্যবহার
-
 
 const fruits = ["Mango", "Apple", "Banana", "Apple"];
 
 console.log(fruits.indexOf("Apple"));  // 1 (প্রথম "Apple" আছে 1 নম্বর ইনডেক্সে)
 console.log(fruits.indexOf("Cherry")); // -1 (নেই, তাই -1)
+
+
+
+const colors = ["Red", "Green", "Blue", "Yellow"];
+
+kk = colors.indexOf("Blue");
+
+console.log(kk); 2
+
+
 
 
 বাড়তি সুবিধা: কোন ইনডেক্স থেকে খোঁজা শুরু করবেন?
@@ -370,6 +512,18 @@ console.log(fruits[2]); // "mango"
 console.log(fruits[3]); // "orange"
 
 
+const fruits = ["apple", "banana", "mango", "orange"];
+
+const kk = fruits[2];
+
+console.log(kk);
+// আউটপুট: "mango"
+
+
+
+
+
+
 
 
 const fruits = ["apple", "banana", "mango", "orange"];
@@ -378,7 +532,6 @@ console.log(fruits[0]);                // "apple"
 console.log(fruits[2]);                // "mango"
 console.log(fruits[fruits.length - 1]); // "orange" (শেষ থেকে প্রথম)
 console.log(fruits[fruits.length - 2]); // "mango"  (শেষ থেকে দ্বিতীয়)
-
 
 
 কেন fruits[-1] সরাসরি কাজ করে না?
@@ -391,6 +544,19 @@ JavaScript-এ: fruits[-1] দিলে এটি আসলে " -1 " নাম�
 
 console.log(fruits.at(-1)); // "orange"
 console.log(fruits.at(-2)); // "mango"
+
+
+
+
+const fruits = ["apple", "banana", "mango", "orange"];
+
+const kk = fruits.indexOf("banana") - fruits.length;
+
+console.log(kk);
+// আউটপুট: -3
+
+
+
 
 
 
@@ -460,6 +626,7 @@ JavaScript-এর অ্যারেতে fruits[-1] দিলে কিন্�
 পেছন থেকে এলিমেন্ট ধরতে হলে fruits[fruits.length - 1] বা fruits.at(-1) ব্যবহার করতে হয়। 
 
  সূত্রটি দিয়ে যে -1, -2 নম্বরটি পাচ্ছেন, সেটি হলো ওই এলিমেন্টটির নেগেটিভ ইনডেক্স পজিশন।
+
 
 
 
